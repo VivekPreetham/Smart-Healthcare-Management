@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Total Billing</h4>
+{% if total %}
+  <p>Patient: {{ total.patient_name }} — <strong>Total Billed: ₹{{ total.total_billed }}</strong></p>
+{% else %}
+  <p>No billing records found.</p>
+{% endif %}
+{% endblock %}

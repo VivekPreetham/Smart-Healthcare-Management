@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Appointments for Patient ID {{ patient_id }}</h4>
+<table class="table table-sm">
+  <thead><tr><th>ID</th><th>Date</th><th>Doctor</th><th>Dept</th><th>Reason</th></tr></thead>
+  <tbody>
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a.appointment_id }}</td>
+      <td>{{ a.appointment_date }}</td>
+      <td>{{ a.doctor_name }}</td>
+      <td>{{ a.department }}</td>
+      <td>{{ a.reason }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

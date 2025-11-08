@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Search Patients</h3>
+
+<div class="card p-3 mb-3">
+  <form method="post" class="row g-2">
+    <div class="col-md-4">
+      <input class="form-control" name="q" placeholder="Search by name..." value="{{ q }}">
+    </div>
+    <div class="col-md-2">
+      <input type="hidden" name="mode" value="name">
+      <button class="btn btn-outline-primary">Search by Name</button>
+    </div>
+  </form>
+
+  <hr>
+
+  <form method="post" class="row g-2">
+    <div class="col-md-3">
+      <select name="gender" class="form-control">
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <input type="hidden" name="mode" value="gender">
+      <button class="btn btn-outline-primary">Search by Gender</button>
+    </div>
+  </form>
+</div>
+
+{% if results is not none %}
+<h5>Results</h5>
+<table class="table table-sm table-bordered">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th></tr>
+  </thead>
+  <tbody>
+    {% for r in results %}
+    <tr>
+      <td>{{ r.patient_id }}</td>
+      <td>{{ r.name }}</td>
+      <td>{{ r.age }}</td>
+      <td>{{ r.gender }}</td>
+      <td>{{ r.phone }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

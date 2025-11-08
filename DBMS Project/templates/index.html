@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Patients</h2>
+  <div>
+    <a class="btn btn-success" href="{{ url_for('add_patient') }}">Add Patient</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('search_patients') }}">Search</a>
+  </div>
+</div>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-primary">
+    <tr>
+      <th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Address</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in patients %}
+    <tr>
+      <td>{{ p.patient_id }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.age }}</td>
+      <td>{{ p.gender }}</td>
+      <td>{{ p.phone }}</td>
+      <td>{{ p.address or '' }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('edit_patient', patient_id=p.patient_id) }}">Edit</a>
+        <form style="display:inline" method="post" action="{{ url_for('delete_patient', patient_id=p.patient_id) }}">
+          <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this patient?');">Delete</button>
+        </form>
+        <a class="btn btn-sm btn-info" href="{{ url_for('appointment_history', patient_id=p.patient_id) }}">Appointments</a>
+        <a class="btn btn-sm btn-warning" href="{{ url_for('billing_history', patient_id=p.patient_id) }}">Bills</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

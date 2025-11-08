@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Billing</h3>
+<table class="table table-bordered">
+  <thead class="table-primary"><tr>
+    <th>Bill ID</th><th>Patient</th><th>Total</th><th>Date</th><th>Action</th>
+  </tr></thead>
+  <tbody>
+    {% for b in bills %}
+    <tr>
+      <td>{{ b.billing_id }}</td>
+      <td>{{ b.patient_name }}</td>
+      <td>{{ b.total_amount }}</td>
+      <td>{{ b.billing_date }}</td>
+      <td>
+        <form method="post" action="{{ url_for('generate_bill', patient_id=b.patient_id) }}" style="display:inline;">
+          <button class="btn btn-sm btn-secondary">Regenerate</button>
+        </form>
+        <a class="btn btn-sm btn-info" href="{{ url_for('billing_history', patient_id=b.patient_id) }}">History</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

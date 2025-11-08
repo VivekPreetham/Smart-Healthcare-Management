@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Book Appointment</h3>
+<form method="post" class="card p-3">
+  <div class="row g-2">
+    <div class="col-md-4">
+      <select name="patient_id" class="form-control" required>
+        {% for p in patients %}
+        <option value="{{ p.patient_id }}">{{ p.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <select name="doctor_id" class="form-control">
+        <option value="">-- Select Doctor (optional) --</option>
+        {% for d in doctors %}
+        <option value="{{ d.doctor_id }}">{{ d.name }} ({{ d.specialization }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2"><input type="date" name="appointment_date" class="form-control" required></div>
+    <div class="col-md-2"><input name="reason" class="form-control" placeholder="Reason"></div>
+    <div class="col-md-2 mt-2"><button class="btn btn-success">Add</button></div>
+  </div>
+</form>
+{% endblock %}

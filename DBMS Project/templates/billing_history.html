@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Billing History</h4>
+<table class="table table-bordered">
+  <thead><tr><th>ID</th><th>Amount</th><th>Date</th></tr></thead>
+  <tbody>
+    {% for b in bills %}
+    <tr>
+      <td>{{ b.billing_id }}</td>
+      <td>{{ b.total_amount }}</td>
+      <td>{{ b.billing_date }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h3>Appointments</h3>
+  <a class="btn btn-success" href="{{ url_for('add_appointment') }}">Add Appointment</a>
+</div>
+
+<table class="table table-bordered">
+  <thead class="table-primary">
+    <tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Reason</th></tr>
+  </thead>
+  <tbody>
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a.appointment_id }}</td>
+      <td>{{ a.patient_name }}</td>
+      <td>{{ a.doctor_name or '' }}</td>
+      <td>{{ a.appointment_date }}</td>
+      <td>{{ a.reason }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
